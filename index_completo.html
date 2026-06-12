@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micael & Aline — Além do Tempo</title>
+    <link rel="shortcut icon" href="imagens/coracao.ico" type="image/x-icon">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Cores modernas: tons de blush, rosa-velho, vinho profundo e dourado acetinado */
+            --bg-gradient: linear-gradient(135deg, #fbf6f6 0%, #faecee 50%, #f3dadf 100%);
+            --primary: #802c3e;
+            --primary-light: #b05c6d;
+            --accent: #d4af37;
+            --text-main: #2b2526;
+            --text-muted: #6e6264;
+            --card-bg: rgba(255, 255, 255, 0.75);
+            
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            font-family: var(--font-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Indicador de leitura moderno no topo */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-light), var(--primary));
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        /* Hero Section (Abertura de Alto Impacto) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.3s;
+        }
+
+        .hero-title span {
+            font-family: var(--font-body);
+            font-weight: 300;
+            font-size: 2rem;
+            display: block;
+            color: var(--primary-light);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            max-width: 500px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.6s;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-light);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        /* Menu de Navegação Minimalista Flutuante */
+        nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 10px 25px;
+            border-radius: 30px;
+            display: flex;
+            gap: 25px;
+            box-shadow: 0 10px 30px rgba(128, 44, 62, 0.1);
+            z-index: 999;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+
+        /* Layout de Seções Internas */
+        .wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 140px 20px;
+        }
+
+        section {
+            padding: 100px 0 20px 0;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        /* Animações Modernas de Scroll (Injetadas via JS) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 1s cubic-bezier(0.215, 0.610, 0.355, 1), transform 1s cubic-bezier(0.215, 0.610, 0.355, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Players de Música Customizados e Compactos */
+        .music-player {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px 24px;
+            border-radius: 40px;
+            gap: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid rgba(128, 44, 62, 0.05);
+        }
+
+        .music-info {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        /* Linha do Tempo Estilo Minimalista */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary-light), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 45px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -31px;
+            top: 6px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 0 4px rgba(128, 44, 62, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            transform: scale(1.5);
+            background: var(--accent);
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-light);
+            margin-bottom: 5px;
+        }
+
+        .timeline-content {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Galeria Asimétrica Dinâmica */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-card {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+            cursor: pointer;
+            background: #eee;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Bloco de Mensagens Interativo */
+        .text-container {
+            max-width: 700px;
+        }
+
+        .paragraph-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(128, 44, 62, 0.02);
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.5);
+            line-height: 1.7;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        /* Crônicas com Efeito Parallax Limpo */
+        .immersive-card {
+            margin: 60px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+        }
+
+        .parallax-bg {
+            height: 450px;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax Nativo Moderno */
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .card-overlay {
+            width: 100%;
+            padding: 40px;
+            background: linear-gradient(to top, rgba(43, 37, 38, 0.95) 0%, rgba(43, 37, 38, 0.4) 70%, transparent 100%);
+            color: #fff;
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: var(--accent);
+            color: #2b2526;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        .card-overlay p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        /* Lightbox Overlay Inovadora */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(27, 24, 25, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-wrapper {
+            position: relative;
+            max-width: 90vw;
+            max-height: 85vh;
+            transform: scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .lightbox-overlay.active .lightbox-wrapper {
+            transform: scale(1);
+        }
+
+        .lightbox-wrapper img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            color: #fff;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-weight: 300;
+        }
+
+        /* Rodapé Assinado */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Partículas de Brilho Sutis */
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(212,175,55,0.6) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulseSparkle 2s ease-in-out forwards;
+        }
+
+        /* Keyframes Globais */
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        @keyframes pulseSparkle {
+            0% { transform: scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .hero-title span { font-size: 1.4rem; }
+            .section-title { font-size: 2.2rem; }
+            .parallax-bg { height: 380px; background-attachment: scroll; }
+            .card-overlay { padding: 20px; }
+            nav { width: 90%; justify-content: space-around; gap: 10px; padding: 10px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <header class="hero">
+        <h1 class="hero-title">
+            <span>Nossa História</span>
+            Micael & Aline
+        </h1>
+        <p class="hero-subtitle">Um espaço atemporal criado para eternizar cada passo, cada risada e a evolução do nosso amor.</p>
+        <div class="scroll-indicator" onclick="document.getElementById('linha-tempo').scrollIntoView();">Explore ↓</div>
+    </header>
+
+    <nav>
+        <a href="#linha-tempo" class="nav-link">História</a>
+        <a href="#galeria" class="nav-link">Galeria</a>
+        <a href="#mensagens" class="nav-link">Mensagens</a>
+    </nav>
+
+    <div class="wrapper">
+        
+        <section id="linha-tempo" class="reveal">
+            <h2 class="section-title">A Linha do Tempo</h2>
+            
+            <div class="music-player">
+                <span class="music-info">🎵 Chicago</span>
+                <audio controls>
+                    <source src="musicas/chicago.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">16 de Dezembro de 2022</div>
+                    <div class="timeline-content">Nossa primeira mensagem. O início despretensioso de uma conexão que mudaria tudo. 📱</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">22 de Junho de 2023</div>
+                    <div class="timeline-content">Nosso primeiro encontro. O frio na barriga ao transformar carinho virtual em presença real. ❤️</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">31 de Dezembro de 2023</div>
+                    <div class="timeline-content">Nosso primeiro beijo. A contagem regressiva perfeita para o início de um novo ciclo. 💋</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">01 de Janeiro de 2024</div>
+                    <div class="timeline-content">O início oficial do nosso namoro. O primeiro passo consciente de uma linda vida inteira juntos. Celebração de 1 ano completo! 💏🎉💓</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="reveal">
+            <h2 class="section-title">Instantâneos de Nós</h2>
+            
+            <div class="gallery-grid">
+                <div class="gallery-card" onclick="openLightbox('imagens/20231231_155346.jpg')"><img src="imagens/20231231_155346.jpg" alt="Foto 1"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/IMG_20241115_121255.jpg')"><img src="imagens/IMG_20241115_121255.jpg" alt="Foto 2"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/20240121_131137.jpg')"><img src="imagens/20240121_131137.jpg" alt="Foto 3"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/20240210_151409.jpg')"><img src="imagens/20240210_151409.jpg" alt="Foto 4"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/20240218_142828.jpg')"><img src="imagens/20240218_142828.jpg" alt="Foto 5"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/20240804_124158.jpg')"><img src="imagens/20240804_124158.jpg" alt="Foto 6"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/20231202_121427.jpg')"><img src="imagens/20231202_121427.jpg" alt="Foto 7"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/20231202_164338.jpg')"><img src="imagens/20231202_164338.jpg" alt="Foto 8"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/20240824_150741.jpg')"><img src="imagens/20240824_150741.jpg" alt="Foto 9"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/20240824_161008.jpg')"><img src="imagens/20240824_161008.jpg" alt="Foto 10"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/20240824_161301.jpg')"><img src="imagens/20240824_161301.jpg" alt="Foto 11"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/Captura_de_tela_2024-12-13_161228.png')"><img src="imagens/Captura_de_tela_2024-12-13_161228.png" alt="Foto 12"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/Captura_de_tela_2024-12-13_161844.png')"><img src="imagens/Captura_de_tela_2024-12-13_161844.png" alt="Foto 13"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/IMG_20231227_232804_242.jpg')"><img src="imagens/IMG_20231227_232804_242.jpg" alt="Foto 14"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/IMG_20241115_145035.jpg')"><img src="imagens/IMG_20241115_145035.jpg" alt="Foto 15"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/IMG-20241001-WA0036.jpg')"><img src="imagens/IMG-20241001-WA0036.jpg" alt="Foto 16"></div>
+                <div class="gallery-card" onclick="openLightbox('imagens/IMG-20241015-WA0027.jpg')"><img src="imagens/IMG-20241015-WA0027.jpg" alt="Foto 17"></div>
+            </div>
+        </section>
+
+        <section id="mensagens" class="reveal">
+            <h2 class="section-title">Cartas & Fragmentos</h2>
+
+            <div class="music-player">
+                <span class="music-info">🎵 Além do Tempo</span>
+                <audio controls>
+                    <source src="musicas/alemdotempo.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="text-container">
+                <div class="paragraph-card">
+                    "Eu amo cada momento ao seu lado. Obrigado por ser minha inspiração todos os dias. Cada sorriso seu ilumina meu mundo. Você é o meu tudo." ❤️
+                </div>
+                
+                <div class="paragraph-card">
+                    Oi meu amor! Tudo bem? Acabou que talvez você tenha adivinhado kkk. Agora vou falar um pouquinho sobre nós S2.
+                </div>
+
+                <div class="paragraph-card">
+                    Vez ou outra você diz que sou "apressado" ou ansioso... De fato, tem fundo de verdade rsrs. Mas dos primeiros momentos que passamos juntos, seja jogando ou apenas conversando, algo lá no fundo já me dizia que o nosso destino estava cruzado.
+                </div>
+
+                <div class="paragraph-card">
+                    De fato, esse algo veio e chegou com tudo kkkk. Você se tornou o amor da minha vida, alguém onde posso depositar minha total confiança. Completamos 1 ano de namoro, obviamente nem tudo foi flores, como qualquer coisa na vida, mas é assim que ficamos fortes! Cada situação boa ou não tão boa que passamos serviu de aprendizado para que possamos ficar firmes e fortes um ao outro.
+                </div>
+            </div>
+
+            <div class="immersive-card">
+                <div class="parallax-bg" style="background-image: url('imagens/20240824_150741.jpg');">
+                    <div class="card-overlay">
+                        <span class="card-tag">Sky: Children of the Light</span>
+                        <p>Jogar com você é uma das coisas que mais gosto de fazer, com toda certeza. Minha mestre no Sky hahaha. Olha só essa foto... Casalsão até no Sky, lindo de se ver, né? Este ano que se passou só serviu para que eu pudesse perceber o quanto eu realmente te amo. Eu tenho fé em Deus de que anos muito melhores estão por vir, onde a gente vai ficar cada vez mais unido, e mais amor haverá no nosso relacionamento.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="immersive-card">
+                <div class="parallax-bg" style="background-image: url('imagens/Captura_de_tela_2024-12-13_161844.png');">
+                    <div class="card-overlay">
+                        <span class="card-tag">Nosso Mundo</span>
+                        <p>Nessa brincadeirinha que fizemos no nosso mundo de Minecraft parece apenas algo fofo e bobo, né? Mas é exatamente isso que vou fazer com você! Será o dia mais feliz da minha vida, com toda certeza. O momento em que nós dois estaremos frente a frente, junto de algumas testemunhas, assinando nossa tão sonhada certidão de casamento, certificando e oficializando nosso amor perante o mundo, pois nosso amor é algo que deve ser sim, compartilhado e sabido por todos. Me orgulho demais por estar do seu lado.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+        <div class="lightbox-wrapper" onclick="event.stopPropagation()">
+            <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+            <img id="lightboxImg" src="" alt="Visualização ampliada">
+        </div>
+    </div>
+
+    <footer>
+        <p>Site criado por um cara que ama Aline do fundo do coração 💓</p>
+    </footer>
+
+    <script>
+        /* 1. Animação de Scroll (Intersection Observer API - Alta Performance) */
+        const itemsToReveal = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target); // Executa apenas uma vez por elemento
+            });
+        }, revealOptions);
+
+        itemsToReveal.forEach(item => revealOnScroll.observe(item));
+
+
+        /* 2. Barra de Progresso de Leitura no Topo */
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + "%";
+        });
+
+
+        /* 3. Efeito Ativo nos Links do Menu Flutuante ao Rolar */
+        const sections = document.querySelectorAll('section, header');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let currentSectionId = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+
+        /* 4. Sistema Dinâmico de Lightbox Interativo (Abertura/Fechamento) */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openLightbox(imagePath) {
+            lightboxImg.src = imagePath;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Trava o scroll de fundo
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restaura o scroll
+        }
+
+        // Fecha pressionando ESC para melhor usabilidade
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+
+        /* 5. Micromovimentos Inovadores: Partículas de Brilhos Estrelares ao Mover o Mouse */
+        let lastSpawn = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastSpawn < 80) return; // Limita taxa de surgimento
+            lastSpawn = now;
+
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            
+            const size = Math.random() * 8 + 4;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+            
+            // Centraliza no cursor
+            sparkle.style.left = (e.clientX - size/2) + window.scrollX + 'px';
+            sparkle.style.top = (e.clientY - size/2) + window.scrollY + 'px';
+
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 2000);
+        });
+    </script>
+</body>
+</html>
